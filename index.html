@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tenrai Katalog</title>
+  <meta name="description" content="Frontend Bun untuk katalog anime Tenrai API.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#" aria-label="Tenrai Katalog, ke atas">
+        <span class="brand-mark">T</span>
+        <span class="brand-text">
+          <strong>Tenrai Katalog</strong>
+          <small>Bun · API v1</small>
+        </span>
+      </a>
+      <form id="search-form" class="search-form" role="search">
+        <label class="sr-only" for="search-input">Cari judul</label>
+        <input id="search-input" type="search" autocomplete="off" placeholder="Cari anime, film, atau judul Jepang…">
+        <button type="submit">Cari</button>
+      </form>
+      <a class="docs-link" href="https://api.tenrai.org/documentation" target="_blank" rel="noopener noreferrer">Dokumentasi ↗</a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Katalog publik · Tenrai API</p>
+        <h1>Temani malam dengan cerita yang tepat.</h1>
+        <p class="hero-sub">Jelajahi peringkat, tayangan musim ini, dan pencarian katalog MyAnimeList. Klik kartu untuk detail lengkap.</p>
+      </div>
+      <div class="stat-grid" aria-label="Ringkasan katalog">
+        <div><strong id="stat-count">—</strong><span>ditampilkan</span></div>
+        <div><strong>24</strong><span>per halaman</span></div>
+        <div><strong>v1</strong><span>endpoint</span></div>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="Filter katalog">
+      <div id="mode-tabs" class="mode-tabs" role="tablist">
+        <button type="button" class="mode-tab" data-mode="top" role="tab" aria-selected="true">Top Rated</button>
+        <button type="button" class="mode-tab" data-mode="airing" role="tab" aria-selected="false">Sedang tayang</button>
+        <button type="button" class="mode-tab" data-mode="season" role="tab" aria-selected="false">Musim ini</button>
+        <button type="button" class="mode-tab" data-mode="search" role="tab" aria-selected="false">Hasil cari</button>
+      </div>
+      <div class="toolbar-controls">
+        <label class="sr-only" for="type-filter">Filter tipe</label>
+        <select id="type-filter">
+          <option value="">Semua tipe</option>
+          <option value="tv">TV</option>
+          <option value="movie">Movie</option>
+          <option value="ova">OVA</option>
+          <option value="ona">ONA</option>
+          <option value="special">Special</option>
+        </select>
+        <label class="sr-only" for="sort-filter">Urutan</label>
+        <select id="sort-filter">
+          <option value="score">Skor tertinggi</option>
+          <option value="popularity">Terpopuler</option>
+          <option value="title">Judul A–Z</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="result-row">
+      <p id="result-label" class="mono">Memuat katalog…</p>
+      <p class="mono muted">Sumber: Tenrai · data MyAnimeList</p>
+    </div>
+
+    <section id="catalog" class="catalog" aria-live="polite"></section>
+
+    <div id="catalog-status" class="catalog-status">
+      <button id="load-more" type="button" class="btn-outline is-hidden">Muat lebih banyak</button>
+      <p id="end-note" class="mono muted is-hidden">Sudah semua yang ditampilkan.</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Tenrai adalah API tidak resmi; tidak berafiliasi dengan MyAnimeList. Dibuat untuk demo dan pendidikan.</p>
+    <div class="footer-links mono">
+      <a href="https://api.tenrai.org/" target="_blank" rel="noopener noreferrer">API ↗</a>
+      <a href="https://api.tenrai.org/documentation" target="_blank" rel="noopener noreferrer">Dokumentasi ↗</a>
+      <a href="https://tenrai.org/terms" target="_blank" rel="noopener noreferrer">Syarat ↗</a>
+    </div>
+  </footer>
+
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div id="modal-backdrop" class="modal-backdrop"></div>
+    <div class="modal-wrap">
+      <div class="modal-panel">
+        <div class="modal-head">
+          <p class="eyebrow">Informasi katalog</p>
+          <button id="modal-close" type="button" aria-label="Tutup informasi">✕</button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="api.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

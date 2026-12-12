@@ -1,0 +1,11 @@
+{
+  "name": "tenrai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Bun static frontend for the Tenrai anime catalogue API",
+  "scripts": {
+    "start": "bun run server.js",
+    "dev": "bun --watch server.js"
+  }
+}
